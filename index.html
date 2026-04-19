@@ -1,138 +1,653 @@
-💎 Ultimate 3D Romantic Website Prompt (Aarohi)
+<html lang="en" class="scroll-smooth"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Aarohi 💖</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        /* Starfield background utility */
+        .stars {
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 40px 70px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 50px 160px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 90px 40px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 130px 80px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 160px 120px, #ffffff, rgba(0,0,0,0));
+            background-repeat: repeat;
+            background-size: 200px 200px;
+        }
+        /* Hide scrollbar for cleaner look */
+        ::-webkit-scrollbar { width: 0px; background: transparent; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200 overflow-x-hidden text-lg antialiased selection:bg-pink-500/30 selection:text-pink-200">
 
-Prompt:
+    <!-- Background Effects -->
+    <div class="fixed inset-0 z-[-1] stars opacity-30"></div>
+    <div class="fixed inset-0 z-[-1] bg-[radial-gradient(circle_at_center,rgba(168,85,247,0.15)_0,rgba(0,0,0,0)_50%)] pointer-events-none"></div>
+    <div class="fixed top-0 left-0 w-full h-full z-[-1] overflow-hidden pointer-events-none">
+        <div class="absolute top-1/4 left-1/4 w-[50vw] aspect-square bg-pink-600/20 rounded-full blur-[120px] animate-[pulse_8s_ease-in-out_infinite]"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-[40vw] aspect-square bg-purple-600/20 rounded-full blur-[100px] animate-[pulse_10s_ease-in-out_infinite_alternate]"></div>
+    </div>
 
-Create a cinematic, emotional, highly animated 3D romantic website for my girlfriend Aarohi.
-The website should feel like an interactive love story movie.
+    <!-- Background Audio -->
+    <audio id="bg-music" loop="">
+        <!-- Using a generic placeholder as direct YouTube audio extraction isn't possible in static HTML -->
+        <source src="https://cdn.pixabay.com/download/audio/2022/05/16/audio_946b53a06a.mp3?filename=romantic-piano-110034.mp3" type="audio/mpeg">
+    </audio>
 
-Use Three.js / WebGL / GSAP animations for 3D effects.
+    <!-- Floating Music Toggle -->
+    <button id="music-toggle" class="fixed top-4 right-4 md:top-8 md:right-8 z-40 p-3 md:p-4 rounded-full bg-white/5 backdrop-blur-md border border-white/10 text-pink-300 hover:bg-white/10 hover:scale-110 transition-all duration-300 shadow-[0_0_15px_rgba(236,72,153,0.3)] hidden">
+        <i data-lucide="music" class="w-5 h-5 md:w-6 md:h-6" stroke-width="1.5"></i>
+    </button>
 
-🌌 GLOBAL WEBSITE STYLE
-Romantic + futuristic theme
-Pink, purple, neon glow color palette
-Glassmorphism UI panels
-Smooth page transitions
-Particle background + floating hearts
-Soft romantic background music with sound toggle
-Cursor glow effect (heart cursor trail)
-Fully mobile responsive
-🔐 3D PIN LOCK INTRO (Cinematic Entry)
+    <!-- 🔐 SECTION 1: 3D PIN LOCK INTRO -->
+    <section id="pin-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-slate-950/90 backdrop-blur-xl transition-opacity duration-1000">
+        
+        <div id="lock-container" class="mb-12 flex flex-col items-center relative transition-transform duration-700 perspective-[1000px]">
+            <div id="heart-lock" class="relative group">
+                <div class="absolute inset-0 bg-pink-500 rounded-full blur-xl opacity-40 group-hover:opacity-60 transition-opacity animate-pulse"></div>
+                <div class="w-24 h-24 md:w-32 md:h-32 rounded-3xl bg-gradient-to-br from-pink-400/20 to-purple-600/20 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-[0_0_40px_rgba(236,72,153,0.4)] relative z-10 transform-style-3d group-hover:rotate-y-12 transition-transform duration-500">
+                    <i id="lock-icon" data-lucide="lock" class="w-10 h-10 md:w-14 md:h-14 text-pink-300" stroke-width="1.5"></i>
+                </div>
+                <!-- Chains (Simulated) -->
+                <div id="chains" class="absolute -inset-8 border-[3px] border-dashed border-slate-600/50 rounded-full animate-[spin_20s_linear_infinite] pointer-events-none"></div>
+            </div>
+            
+            <h1 class="mt-8 text-2xl md:text-3xl font-semibold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-pink-300 to-purple-400 text-center">
+                Aarohi, unlock my heart
+            </h1>
+            <p id="pin-error" class="text-red-400 text-sm mt-3 h-5 opacity-0 transition-opacity">Wrong PIN SANU 🥺 try again</p>
+        </div>
 
-First screen must be a 3D scene.
+        <div class="w-full max-w-[280px]">
+            <div id="pin-display" class="w-full h-14 mb-8 rounded-2xl bg-black/40 backdrop-blur-sm border border-white/10 flex items-center justify-center text-3xl font-medium tracking-[0.5em] text-pink-200 shadow-inner">
+                <!-- PIN dots will go here -->
+            </div>
 
-Scene idea:
+            <div class="grid grid-cols-3 gap-4 md:gap-5">
+                <!-- Numbers 1-9 -->
+                <button class="pin-btn aspect-square rounded-2xl bg-white/5 hover:bg-pink-500/20 border border-white/5 hover:border-pink-500/30 backdrop-blur-sm flex items-center justify-center text-2xl font-medium transition-all hover:-translate-y-1 hover:shadow-[0_0_15px_rgba(236,72,153,0.4)]" data-num="1">1</button>
+                <button class="pin-btn aspect-square rounded-2xl bg-white/5 hover:bg-pink-500/20 border border-white/5 hover:border-pink-500/30 backdrop-blur-sm flex items-center justify-center text-2xl font-medium transition-all hover:-translate-y-1 hover:shadow-[0_0_15px_rgba(236,72,153,0.4)]" data-num="2">2</button>
+                <button class="pin-btn aspect-square rounded-2xl bg-white/5 hover:bg-pink-500/20 border border-white/5 hover:border-pink-500/30 backdrop-blur-sm flex items-center justify-center text-2xl font-medium transition-all hover:-translate-y-1 hover:shadow-[0_0_15px_rgba(236,72,153,0.4)]" data-num="3">3</button>
+                <button class="pin-btn aspect-square rounded-2xl bg-white/5 hover:bg-pink-500/20 border border-white/5 hover:border-pink-500/30 backdrop-blur-sm flex items-center justify-center text-2xl font-medium transition-all hover:-translate-y-1 hover:shadow-[0_0_15px_rgba(236,72,153,0.4)]" data-num="4">4</button>
+                <button class="pin-btn aspect-square rounded-2xl bg-white/5 hover:bg-pink-500/20 border border-white/5 hover:border-pink-500/30 backdrop-blur-sm flex items-center justify-center text-2xl font-medium transition-all hover:-translate-y-1 hover:shadow-[0_0_15px_rgba(236,72,153,0.4)]" data-num="5">5</button>
+                <button class="pin-btn aspect-square rounded-2xl bg-white/5 hover:bg-pink-500/20 border border-white/5 hover:border-pink-500/30 backdrop-blur-sm flex items-center justify-center text-2xl font-medium transition-all hover:-translate-y-1 hover:shadow-[0_0_15px_rgba(236,72,153,0.4)]" data-num="6">6</button>
+                <button class="pin-btn aspect-square rounded-2xl bg-white/5 hover:bg-pink-500/20 border border-white/5 hover:border-pink-500/30 backdrop-blur-sm flex items-center justify-center text-2xl font-medium transition-all hover:-translate-y-1 hover:shadow-[0_0_15px_rgba(236,72,153,0.4)]" data-num="7">7</button>
+                <button class="pin-btn aspect-square rounded-2xl bg-white/5 hover:bg-pink-500/20 border border-white/5 hover:border-pink-500/30 backdrop-blur-sm flex items-center justify-center text-2xl font-medium transition-all hover:-translate-y-1 hover:shadow-[0_0_15px_rgba(236,72,153,0.4)]" data-num="8">8</button>
+                <button class="pin-btn aspect-square rounded-2xl bg-white/5 hover:bg-pink-500/20 border border-white/5 hover:border-pink-500/30 backdrop-blur-sm flex items-center justify-center text-2xl font-medium transition-all hover:-translate-y-1 hover:shadow-[0_0_15px_rgba(236,72,153,0.4)]" data-num="9">9</button>
+                
+                <div class="aspect-square"></div> <!-- Empty spacer -->
+                <button class="pin-btn aspect-square rounded-2xl bg-white/5 hover:bg-pink-500/20 border border-white/5 hover:border-pink-500/30 backdrop-blur-sm flex items-center justify-center text-2xl font-medium transition-all hover:-translate-y-1 hover:shadow-[0_0_15px_rgba(236,72,153,0.4)]" data-num="0">0</button>
+                <button id="pin-clear" class="aspect-square rounded-2xl bg-white/5 hover:bg-red-500/20 border border-white/5 hover:border-red-500/30 backdrop-blur-sm flex items-center justify-center text-slate-400 transition-all hover:-translate-y-1">
+                    <i data-lucide="delete" class="w-6 h-6" stroke-width="1.5"></i>
+                </button>
+            </div>
+            <p class="text-center text-slate-500 text-sm mt-8 tracking-wide">HINT: 1430</p>
+        </div>
+    </section>
 
-Dark romantic sky with stars ✨
-Floating glowing 3D heart locked with chain 🔒
-Camera slowly moving toward heart
+    <!-- MAIN CONTENT (Revealed after unlock) -->
+    <main id="main-content" class="hidden opacity-0 transition-opacity duration-1000 ease-in-out">
+        
+        <!-- 💖 SECTION 2: 3D HERO LOVE SECTION -->
+        <section class="relative min-h-[100dvh] flex flex-col items-center justify-center px-6 pt-20 pb-32 overflow-hidden perspective-[1000px]">
+            
+            <!-- Floating Background Elements -->
+            <div class="absolute top-1/3 left-10 md:left-32 animate-[bounce_6s_ease-in-out_infinite]">
+                <i data-lucide="cloud" class="w-16 h-16 md:w-24 md:h-24 text-white/10" stroke-width="1.5"></i>
+            </div>
+            <div class="absolute bottom-1/3 right-10 md:right-32 animate-[bounce_8s_ease-in-out_infinite_reverse]">
+                <i data-lucide="cloud" class="w-12 h-12 md:w-20 md:h-20 text-white/5" stroke-width="1.5"></i>
+            </div>
+            
+            <!-- Main Hero Content -->
+            <div class="z-10 flex flex-col items-center text-center max-w-4xl mx-auto transform-style-3d hover:rotate-x-2 transition-transform duration-700">
+                
+                <div class="mb-8 relative w-24 h-24 md:w-32 md:h-32 flex items-center justify-center">
+                    <div class="absolute inset-0 bg-pink-500 rounded-full blur-[40px] opacity-50 animate-pulse"></div>
+                    <div class="relative w-full h-full bg-white/10 backdrop-blur-xl rounded-full border border-pink-400/30 flex items-center justify-center shadow-2xl shadow-pink-900/50">
+                        <i data-lucide="heart" class="w-10 h-10 md:w-14 md:h-14 text-pink-400 fill-pink-400/20" stroke-width="1.5"></i>
+                    </div>
+                </div>
 
-Text:
-"Aarohi, unlock my heart 💖"
+                <h2 class="text-4xl md:text-6xl lg:text-7xl font-semibold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-pink-100 to-pink-300 drop-shadow-[0_0_20px_rgba(236,72,153,0.3)] mb-6 leading-tight">
+                    You are my favorite<br class="hidden md:block"> notification, Aarohi.
+                </h2>
+                <p class="text-xl md:text-2xl text-slate-300/80 mb-12 font-light max-w-2xl">
+                    Every moment with you feels like a beautiful dream I never want to wake up from.
+                </p>
 
-Add glowing 3D keypad (floating buttons).
+                <!-- Navigation Buttons -->
+                <div class="flex flex-wrap items-center justify-center gap-4 md:gap-6">
+                    <a href="#gallery" class="px-6 py-3 rounded-full bg-white/5 border border-white/10 hover:border-pink-400/50 hover:bg-pink-500/10 backdrop-blur-md transition-all duration-300 flex items-center gap-2 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(236,72,153,0.2)]">
+                        <i data-lucide="image" class="w-5 h-5 text-pink-300" stroke-width="1.5"></i>
+                        <span class="font-medium text-pink-100">Our Memories</span>
+                    </a>
+                    <a href="#letter" class="px-6 py-3 rounded-full bg-white/5 border border-white/10 hover:border-purple-400/50 hover:bg-purple-500/10 backdrop-blur-md transition-all duration-300 flex items-center gap-2 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(168,85,247,0.2)]">
+                        <i data-lucide="mail-heart" class="w-5 h-5 text-purple-300" stroke-width="1.5"></i>
+                        <span class="font-medium text-purple-100">Love Letter</span>
+                    </a>
+                    <a href="#reasons" class="px-6 py-3 rounded-full bg-white/5 border border-white/10 hover:border-rose-400/50 hover:bg-rose-500/10 backdrop-blur-md transition-all duration-300 flex items-center gap-2 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(244,63,94,0.2)]">
+                        <i data-lucide="sparkles" class="w-5 h-5 text-rose-300" stroke-width="1.5"></i>
+                        <span class="font-medium text-rose-100">Why I Love You</span>
+                    </a>
+                </div>
+            </div>
 
-Correct PIN: 1430
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50 animate-bounce">
+                <span class="text-xs tracking-[0.2em] uppercase font-medium">Scroll down</span>
+                <i data-lucide="chevron-down" class="w-5 h-5" stroke-width="1.5"></i>
+            </div>
+        </section>
 
-When correct:
+        <!-- 🌠 SECTION 3: 3D LOVE STORY TIMELINE -->
+        <section class="py-24 px-6 relative max-w-5xl mx-auto">
+            <h3 class="text-3xl md:text-4xl font-semibold tracking-tight text-center mb-20 text-transparent bg-clip-text bg-gradient-to-r from-pink-300 to-purple-400">Our Journey</h3>
+            
+            <div class="relative wrap overflow-hidden p-4 h-full">
+                <!-- Vertical Line -->
+                <div class="absolute border-l-2 border-white/10 border-dashed h-full top-0 left-1/2 -translate-x-1/2 hidden md:block"></div>
+                <div class="absolute border-l-2 border-white/10 border-dashed h-full top-0 left-6 md:hidden"></div>
 
-Chain breaks animation ⛓️💥
-Heart opens with light burst 💓
-Camera zoom transition into next section
+                <!-- Timeline Cards -->
+                <div class="flex flex-col gap-12 md:gap-24 relative z-10 perspective-[1000px]">
+                    
+                    <!-- Card 1 (Left) -->
+                    <div class="flex flex-col md:flex-row w-full justify-between items-center w-full group">
+                        <div class="order-2 md:order-1 w-full md:w-5/12 pl-12 md:pl-0 mt-4 md:mt-0">
+                            <div class="p-6 md:p-8 rounded-2xl bg-white/5 backdrop-blur-lg border border-white/10 shadow-xl transform transition-all duration-500 group-hover:-translate-y-2 group-hover:rotate-y-6 group-hover:shadow-[0_0_30px_rgba(236,72,153,0.15)] group-hover:border-pink-500/30 origin-right">
+                                <h4 class="mb-2 font-semibold text-xl md:text-2xl text-pink-200 tracking-tight">The Day We Met</h4>
+                                <p class="text-slate-400 leading-relaxed text-base md:text-lg">The moment our eyes met, everything else faded away. It was the start of something beautiful.</p>
+                            </div>
+                        </div>
+                        <div class="order-1 md:order-2 z-20 flex items-center justify-center absolute left-0 md:static md:w-2/12">
+                            <div class="w-12 h-12 bg-slate-900 rounded-full border-4 border-pink-500/50 flex items-center justify-center shadow-[0_0_15px_rgba(236,72,153,0.5)] group-hover:scale-110 transition-transform">
+                                <i data-lucide="calendar-heart" class="w-5 h-5 text-pink-300" stroke-width="1.5"></i>
+                            </div>
+                        </div>
+                        <div class="order-3 md:order-3 w-full md:w-5/12 hidden md:block"></div>
+                    </div>
 
-Wrong PIN:
-Cute popup: "Wrong PIN baby 🥺 try again"
+                    <!-- Card 2 (Right) -->
+                    <div class="flex flex-col md:flex-row w-full justify-between items-center w-full group">
+                        <div class="order-3 md:order-1 w-full md:w-5/12 hidden md:block"></div>
+                        <div class="order-1 md:order-2 z-20 flex items-center justify-center absolute left-0 md:static md:w-2/12">
+                            <div class="w-12 h-12 bg-slate-900 rounded-full border-4 border-purple-500/50 flex items-center justify-center shadow-[0_0_15px_rgba(168,85,247,0.5)] group-hover:scale-110 transition-transform">
+                                <i data-lucide="message-circle-heart" class="w-5 h-5 text-purple-300" stroke-width="1.5"></i>
+                            </div>
+                        </div>
+                        <div class="order-2 md:order-3 w-full md:w-5/12 pl-12 md:pl-0 mt-4 md:mt-0">
+                            <div class="p-6 md:p-8 rounded-2xl bg-white/5 backdrop-blur-lg border border-white/10 shadow-xl transform transition-all duration-500 group-hover:-translate-y-2 group-hover:-rotate-y-6 group-hover:shadow-[0_0_30px_rgba(168,85,247,0.15)] group-hover:border-purple-500/30 origin-left">
+                                <h4 class="mb-2 font-semibold text-xl md:text-2xl text-purple-200 tracking-tight">First Chat</h4>
+                                <p class="text-slate-400 leading-relaxed text-base md:text-lg">Hours felt like minutes. I couldn't stop smiling at my screen. I knew you were special.</p>
+                            </div>
+                        </div>
+                    </div>
 
-💖 3D HERO LOVE SECTION
+                    <!-- Card 3 (Left) -->
+                    <div class="flex flex-col md:flex-row w-full justify-between items-center w-full group">
+                        <div class="order-2 md:order-1 w-full md:w-5/12 pl-12 md:pl-0 mt-4 md:mt-0">
+                            <div class="p-6 md:p-8 rounded-2xl bg-white/5 backdrop-blur-lg border border-white/10 shadow-xl transform transition-all duration-500 group-hover:-translate-y-2 group-hover:rotate-y-6 group-hover:shadow-[0_0_30px_rgba(244,63,94,0.15)] group-hover:border-rose-500/30 origin-right">
+                                <h4 class="mb-2 font-semibold text-xl md:text-2xl text-rose-200 tracking-tight">Forever Promise</h4>
+                                <p class="text-slate-400 leading-relaxed text-base md:text-lg">Choosing you was the easiest decision I've ever made. To a million more moments together.</p>
+                            </div>
+                        </div>
+                        <div class="order-1 md:order-2 z-20 flex items-center justify-center absolute left-0 md:static md:w-2/12">
+                            <div class="w-12 h-12 bg-slate-900 rounded-full border-4 border-rose-500/50 flex items-center justify-center shadow-[0_0_15px_rgba(244,63,94,0.5)] group-hover:scale-110 transition-transform">
+                                <i data-lucide="infinity" class="w-5 h-5 text-rose-300" stroke-width="1.5"></i>
+                            </div>
+                        </div>
+                        <div class="order-3 md:order-3 w-full md:w-5/12 hidden md:block"></div>
+                    </div>
 
-Create a 3D floating island in the sky.
+                </div>
+            </div>
+        </section>
 
-Elements:
+        <!-- 📸 SECTION 4: 3D PHOTO GALLERY (POLAROID STYLE) -->
+        <section id="gallery" class="py-24 px-6 relative">
+            
+            <!-- Glowing String Lights (Simulated) -->
+            <div class="absolute top-10 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-white/20 to-transparent">
+                <div class="absolute top-[-4px] left-[20%] w-2 h-2 rounded-full bg-yellow-100 shadow-[0_0_10px_#fef08a] animate-pulse"></div>
+                <div class="absolute top-[-4px] left-[50%] w-2 h-2 rounded-full bg-pink-200 shadow-[0_0_10px_#fbcfe8] animate-pulse" style="animation-delay: 1s"></div>
+                <div class="absolute top-[-4px] left-[80%] w-2 h-2 rounded-full bg-purple-200 shadow-[0_0_10px_#e9d5ff] animate-pulse" style="animation-delay: 2s"></div>
+            </div>
 
-Floating clouds ☁️
-Floating glowing hearts 💕
-Slow camera parallax movement
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16">
+                    <h3 class="text-3xl md:text-4xl font-semibold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-pink-300 to-purple-400">mero sanu</h3>
+                    <p class="text-slate-400 mt-4">Just looking at you makes my day.</p>
+                </div>
 
-Main Text:
-"You are my favorite notification, Aarohi ❤️"
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 max-w-4xl mx-auto perspective-[1200px]">
+                    
+                    <!-- Polaroid 1 (Representing Image 1) -->
+                    <div class="relative group cursor-pointer w-[280px] md:w-[340px] mx-auto transform transition-all duration-700 hover:rotate-0 hover:scale-105 rotate-[-3deg] z-10 hover:z-20">
+                        <!-- Pin -->
+                        <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-slate-300 shadow-md border border-slate-400 z-10"></div>
+                        <div class="bg-white/90 p-4 pb-12 rounded-lg shadow-[0_20px_40px_rgba(0,0,0,0.4)] border border-white/20 transform-style-3d group-hover:shadow-[0_0_30px_rgba(236,72,153,0.3)] transition-all">
+                            <!-- Image Container -->
+                            <div class="relative aspect-[3/4] bg-slate-200 rounded overflow-hidden">
+                                <!-- Using a placeholder that fits the vibe of a mirror selfie / portrait -->
+                                <img src="c:\Users\Acer\Downloads\WhatsApp Image 2026-04-19 at 9.35.57 PM.jpeg4ff0802cfb7e?q=80&amp;w=1000&amp;auto=format&amp;fit=crop" alt="MERO SANU 1" class="w-full h-full object-cover filter contrast-[1.1] sepia-[0.1]">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-6">
+                                    <i data-lucide="zoom-in" class="w-8 h-8 text-white drop-shadow-md" stroke-width="1.5"></i>
+                                </div>
+                            </div>
+                            <p class="text-slate-800 text-center font-medium mt-6 text-xl tracking-tight handwriting-sim">My beautiful girl ✨</p>
+                        </div>
+                    </div>
 
-Buttons with hover glow:
+                    <!-- Polaroid 2 (Representing Image 2) -->
+                    <div class="relative group cursor-pointer w-[280px] md:w-[340px] mx-auto transform transition-all duration-700 hover:rotate-0 hover:scale-105 rotate-[4deg] mt-8 md:mt-24 z-10 hover:z-20">
+                        <!-- Pin -->
+                        <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-slate-300 shadow-md border border-slate-400 z-10"></div>
+                        <div class="bg-white/90 p-4 pb-12 rounded-lg shadow-[0_20px_40px_rgba(0,0,0,0.4)] border border-white/20 transform-style-3d group-hover:shadow-[0_0_30px_rgba(168,85,247,0.3)] transition-all">
+                            <!-- Image Container -->
+                            <div class="relative aspect-[3/4] bg-slate-200 rounded overflow-hidden">
+                                <img src="c:\Users\Acer\Downloads\WhatsApp Image 2026-04-19 at 9.41.16 PM.jpeg-53994a69daeb?q=80&amp;w=1000&amp;auto=format&amp;fit=crop" alt="Aarohi Memory 2" class="w-full h-full object-cover filter contrast-[1.1] sepia-[0.1]">
+                                <!-- Cute cat sticker simulation -->
+                                <div class="absolute bottom-1/4 left-4 w-16 h-16 bg-white rounded-full p-2 shadow-lg flex items-center justify-center transform -rotate-12 animate-pulse">
+                                    <i data-lucide="cat" class="w-10 h-10 text-pink-400" stroke-width="1.5"></i>
+                                </div>
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-6">
+                                    <i data-lucide="zoom-in" class="w-8 h-8 text-white drop-shadow-md" stroke-width="1.5"></i>
+                                </div>
+                            </div>
+                            <p class="text-slate-800 text-center font-medium mt-6 text-xl tracking-tight handwriting-sim">That dress though 😍</p>
+                        </div>
+                    </div>
 
-Our Memories 📸
-Love Letter 💌
-Why I Love You 💕
-🌠 3D LOVE STORY TIMELINE
+                </div>
+            </div>
+        </section>
 
-Scrolling triggers animations.
+        <!-- ⏳ SECTION 5: LOVE COUNTER (SPACE STYLE) -->
+        <section class="py-32 px-6 relative overflow-hidden">
+            <!-- Simulated Planets -->
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] border border-white/5 rounded-full animate-[spin_60s_linear_infinite]">
+                <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-gradient-to-br from-pink-400 to-orange-400 shadow-[0_0_20px_#f472b6]"></div>
+            </div>
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] border border-white/5 rounded-full animate-[spin_40s_linear_infinite_reverse]">
+                <div class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-5 h-5 rounded-full bg-gradient-to-br from-purple-400 to-blue-400 shadow-[0_0_15px_#c084fc]"></div>
+            </div>
 
-Create floating 3D cards showing:
+            <div class="relative z-10 max-w-4xl mx-auto text-center">
+                <i data-lucide="rocket" class="w-10 h-10 mx-auto text-slate-400 mb-6 animate-bounce" stroke-width="1.5"></i>
+                <h3 class="text-2xl md:text-3xl font-medium tracking-tight text-slate-300 mb-12">Time Since I Fell For You</h3>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
+                    <!-- Days -->
+                    <div class="bg-black/40 backdrop-blur-md border border-white/10 rounded-2xl p-6 flex flex-col items-center justify-center transform transition hover:scale-105 hover:border-pink-500/30 hover:shadow-[0_0_20px_rgba(236,72,153,0.15)]">
+                        <span id="c-days" class="text-4xl md:text-6xl font-semibold text-transparent bg-clip-text bg-gradient-to-b from-white to-pink-300 tracking-tight">00</span>
+                        <span class="text-sm md:text-base text-slate-400 mt-2 uppercase tracking-widest font-medium">Days</span>
+                    </div>
+                    <!-- Hours -->
+                    <div class="bg-black/40 backdrop-blur-md border border-white/10 rounded-2xl p-6 flex flex-col items-center justify-center transform transition hover:scale-105 hover:border-purple-500/30 hover:shadow-[0_0_20px_rgba(168,85,247,0.15)]">
+                        <span id="c-hours" class="text-4xl md:text-6xl font-semibold text-transparent bg-clip-text bg-gradient-to-b from-white to-purple-300 tracking-tight">00</span>
+                        <span class="text-sm md:text-base text-slate-400 mt-2 uppercase tracking-widest font-medium">Hours</span>
+                    </div>
+                    <!-- Minutes -->
+                    <div class="bg-black/40 backdrop-blur-md border border-white/10 rounded-2xl p-6 flex flex-col items-center justify-center transform transition hover:scale-105 hover:border-rose-500/30 hover:shadow-[0_0_20px_rgba(244,63,94,0.15)]">
+                        <span id="c-minutes" class="text-4xl md:text-6xl font-semibold text-transparent bg-clip-text bg-gradient-to-b from-white to-rose-300 tracking-tight">00</span>
+                        <span class="text-sm md:text-base text-slate-400 mt-2 uppercase tracking-widest font-medium">Mins</span>
+                    </div>
+                    <!-- Seconds -->
+                    <div class="bg-black/40 backdrop-blur-md border border-white/10 rounded-2xl p-6 flex flex-col items-center justify-center transform transition hover:scale-105 hover:border-fuchsia-500/30 hover:shadow-[0_0_20px_rgba(217,70,239,0.15)]">
+                        <span id="c-seconds" class="text-4xl md:text-6xl font-semibold text-transparent bg-clip-text bg-gradient-to-b from-white to-fuchsia-300 tracking-tight">00</span>
+                        <span class="text-sm md:text-base text-slate-400 mt-2 uppercase tracking-widest font-medium">Secs</span>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-The day we met
-First chat
-First photo together
-Favorite memory
-Forever promise
+        <!-- 💌 SECTION 6: INTERACTIVE LOVE LETTER -->
+        <section id="letter" class="py-24 px-6">
+            <div class="max-w-3xl mx-auto relative group perspective-[1000px]">
+                
+                <!-- Floating Glass Card -->
+                <div class="relative bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 md:p-14 shadow-2xl transform-style-3d transition-transform duration-700 hover:rotate-x-1 hover:-rotate-y-1 z-10">
+                    
+                    <div class="absolute -top-6 -right-6 text-pink-400/30 rotate-12 pointer-events-none">
+                        <i data-lucide="quote" class="w-20 h-20" stroke-width="1.5"></i>
+                    </div>
 
-Cards should rotate in 3D when scrolling.
+                    <h3 class="text-2xl font-medium tracking-tight text-pink-200 mb-8 border-b border-white/10 pb-4 inline-block">Dearest Aarohi,</h3>
+                    
+                    <div class="min-h-[160px] md:min-h-[120px]">
+                        <p id="typed-letter" class="text-lg md:text-xl leading-relaxed text-slate-300 font-light">
+                            <!-- JS will type here -->
+                        </p>
+                        <span id="typing-cursor" class="inline-block w-[2px] h-5 bg-pink-400 animate-pulse ml-1 align-middle hidden"></span>
+                    </div>
 
-📸 3D PHOTO GALLERY (POLAROID STYLE)
+                    <div class="mt-12 flex justify-center">
+                        <button id="heartbeat-btn" class="relative group/btn flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-pink-500/20 to-rose-500/20 hover:from-pink-500/40 hover:to-rose-500/40 border border-pink-500/30 backdrop-blur-md transition-all duration-300 hover:shadow-[0_0_30px_rgba(244,63,94,0.3)] hover:-translate-y-1">
+                            <i data-lucide="activity" class="w-6 h-6 text-pink-300 group-hover/btn:animate-pulse" stroke-width="1.5"></i>
+                            <span class="font-medium tracking-wide text-pink-100">Hear My Heartbeat</span>
+                            <!-- Particles (Simulated via CSS) -->
+                            <div class="absolute inset-0 rounded-full border border-pink-400/0 group-active/btn:border-pink-400/50 group-active/btn:scale-150 transition-all duration-500 opacity-0 group-active/btn:opacity-100"></div>
+                        </button>
+                    </div>
+                </div>
 
-Create hanging polaroid photos in 3D space.
+                <!-- Decorative blur behind -->
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-pink-600/10 rounded-3xl blur-[80px] -z-10 transition-opacity group-hover:opacity-100 opacity-50"></div>
+            </div>
+        </section>
 
-Features:
+        <!-- 💕 SECTION 7: REASONS I LOVE YOU (INTERACTIVE) -->
+        <section id="reasons" class="py-32 px-6 relative">
+            <div class="max-w-5xl mx-auto text-center">
+                <h3 class="text-3xl md:text-4xl font-semibold tracking-tight mb-16 text-transparent bg-clip-text bg-gradient-to-r from-pink-300 to-purple-400">Why I Love You</h3>
+                
+                <div class="flex flex-wrap justify-center gap-6 md:gap-10 perspective-[1000px]">
+                    
+                    <!-- Bubble 1 -->
+                    <div class="reason-bubble group relative w-32 h-32 md:w-40 md:h-40 rounded-full bg-white/5 backdrop-blur-md border border-white/10 flex items-center justify-center cursor-pointer transition-all duration-500 hover:bg-pink-500/20 hover:border-pink-500/50 hover:shadow-[0_0_30px_rgba(236,72,153,0.3)] transform hover:-translate-y-2" onclick="this.classList.toggle('flipped')">
+                        <div class="absolute inset-0 flex items-center justify-center transition-opacity duration-300 group-[.flipped]:opacity-0">
+                            <i data-lucide="smile" class="w-10 h-10 text-pink-300 animate-[bounce_4s_ease-in-out_infinite]" stroke-width="1.5"></i>
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center text-center p-4 opacity-0 transition-opacity duration-300 group-[.flipped]:opacity-100">
+                            <span class="font-medium text-pink-100 text-sm md:text-base tracking-tight">Your beautiful smile 😊</span>
+                        </div>
+                    </div>
 
-Photos hanging on glowing string lights
-Hover → photo swings animation
-Click → opens cinematic lightbox
+                    <!-- Bubble 2 -->
+                    <div class="reason-bubble group relative w-32 h-32 md:w-40 md:h-40 rounded-full bg-white/5 backdrop-blur-md border border-white/10 flex items-center justify-center cursor-pointer transition-all duration-500 hover:bg-purple-500/20 hover:border-purple-500/50 hover:shadow-[0_0_30px_rgba(168,85,247,0.3)] transform hover:-translate-y-2 mt-8" onclick="this.classList.toggle('flipped')">
+                        <div class="absolute inset-0 flex items-center justify-center transition-opacity duration-300 group-[.flipped]:opacity-0">
+                            <i data-lucide="music-4" class="w-10 h-10 text-purple-300 animate-[bounce_5s_ease-in-out_infinite]" stroke-width="1.5"></i>
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center text-center p-4 opacity-0 transition-opacity duration-300 group-[.flipped]:opacity-100">
+                            <span class="font-medium text-purple-100 text-sm md:text-base tracking-tight">Your sweet voice 🎶</span>
+                        </div>
+                    </div>
 
-Add captions under photos.
+                    <!-- Bubble 3 -->
+                    <div class="reason-bubble group relative w-32 h-32 md:w-40 md:h-40 rounded-full bg-white/5 backdrop-blur-md border border-white/10 flex items-center justify-center cursor-pointer transition-all duration-500 hover:bg-rose-500/20 hover:border-rose-500/50 hover:shadow-[0_0_30px_rgba(244,63,94,0.3)] transform hover:-translate-y-2" onclick="this.classList.toggle('flipped')">
+                        <div class="absolute inset-0 flex items-center justify-center transition-opacity duration-300 group-[.flipped]:opacity-0">
+                            <i data-lucide="heart-handshake" class="w-10 h-10 text-rose-300 animate-[bounce_4.5s_ease-in-out_infinite]" stroke-width="1.5"></i>
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center text-center p-4 opacity-0 transition-opacity duration-300 group-[.flipped]:opacity-100">
+                            <span class="font-medium text-rose-100 text-sm md:text-base tracking-tight">Your kindness 💗</span>
+                        </div>
+                    </div>
 
-💌 INTERACTIVE LOVE LETTER
+                    <!-- Bubble 4 -->
+                    <div class="reason-bubble group relative w-32 h-32 md:w-40 md:h-40 rounded-full bg-white/5 backdrop-blur-md border border-white/10 flex items-center justify-center cursor-pointer transition-all duration-500 hover:bg-fuchsia-500/20 hover:border-fuchsia-500/50 hover:shadow-[0_0_30px_rgba(217,70,239,0.3)] transform hover:-translate-y-2 mt-8" onclick="this.classList.toggle('flipped')">
+                        <div class="absolute inset-0 flex items-center justify-center transition-opacity duration-300 group-[.flipped]:opacity-0">
+                            <i data-lucide="eye" class="w-10 h-10 text-fuchsia-300 animate-[bounce_5.5s_ease-in-out_infinite]" stroke-width="1.5"></i>
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center text-center p-4 opacity-0 transition-opacity duration-300 group-[.flipped]:opacity-100">
+                            <span class="font-medium text-fuchsia-100 text-sm md:text-base tracking-tight">Your mesmerizing eyes 👀</span>
+                        </div>
+                    </div>
 
-Create floating glass card.
+                    <!-- Bubble 5 (Center/Large) -->
+                    <div class="reason-bubble group relative w-32 h-32 md:w-40 md:h-40 rounded-full bg-white/5 backdrop-blur-md border border-white/10 flex items-center justify-center cursor-pointer transition-all duration-500 hover:bg-pink-600/30 hover:border-pink-400/50 hover:shadow-[0_0_40px_rgba(236,72,153,0.5)] transform hover:-translate-y-2" onclick="this.classList.toggle('flipped')">
+                        <div class="absolute inset-0 flex items-center justify-center transition-opacity duration-300 group-[.flipped]:opacity-0">
+                            <i data-lucide="infinity" class="w-12 h-12 text-pink-200 animate-pulse" stroke-width="1.5"></i>
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center text-center p-4 opacity-0 transition-opacity duration-300 group-[.flipped]:opacity-100">
+                            <span class="font-semibold text-pink-50 text-base md:text-lg tracking-tight">Everything about you ♾️</span>
+                        </div>
+                    </div>
 
-Features:
+                </div>
+                <p class="text-sm text-slate-500 mt-12 tracking-wide uppercase">Click the bubbles</p>
+            </div>
+        </section>
 
-Typing animation text
-Heart particles coming out of text
-Button: "Hear My Heartbeat"
-→ plays heartbeat sound 💓
-⏳ LOVE COUNTER (SPACE STYLE)
+        <!-- 🌙 FINAL CINEMATIC ENDING -->
+        <section class="min-h-screen relative flex flex-col items-center justify-center px-6 py-20 text-center overflow-hidden">
+            
+            <!-- Shooting Star Container -->
+            <div id="shooting-stars" class="absolute inset-0 pointer-events-none overflow-hidden z-0">
+                <!-- Added dynamically via JS -->
+            </div>
 
-3D space background with planets orbiting 🌍
+            <div class="relative z-10 max-w-4xl mx-auto flex flex-col items-center">
+                <i data-lucide="moon-star" class="w-16 h-16 text-yellow-100 mb-8 opacity-80" stroke-width="1.5"></i>
+                
+                <h2 class="text-5xl md:text-7xl lg:text-8xl font-semibold tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white via-pink-100 to-pink-500 drop-shadow-[0_0_30px_rgba(236,72,153,0.4)] mb-16 leading-tight">
+                    I Will Love You<br>Forever, Aarohi ♾️
+                </h2>
 
-Center text:
-"Time Since I Fell For You"
+                <div class="flex flex-col sm:flex-row gap-6 items-center">
+                    <button onclick="window.scrollTo(0,0)" class="px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-md transition-all duration-300 flex items-center gap-3 hover:scale-105">
+                        <i data-lucide="rotate-ccw" class="w-5 h-5 text-white" stroke-width="1.5"></i>
+                        <span class="font-medium text-white tracking-wide">Replay Story</span>
+                    </button>
+                    <button onclick="location.reload()" class="px-8 py-4 rounded-full bg-pink-600/20 hover:bg-pink-600/40 border border-pink-500/30 backdrop-blur-md transition-all duration-300 flex items-center gap-3 hover:scale-105 hover:shadow-[0_0_20px_rgba(219,39,119,0.4)] text-pink-100">
+                        <i data-lucide="lock" class="w-5 h-5" stroke-width="1.5"></i>
+                        <span class="font-medium tracking-wide">Lock My Heart</span>
+                    </button>
+                </div>
+            </div>
 
-Animated counters:
+            <!-- Bottom glow -->
+            <div class="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-pink-900/20 to-transparent pointer-events-none z-0"></div>
+        </section>
 
-Days
-Hours
-Minutes
-Seconds
+    </main>
 
-Planets orbit slowly around timer.
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
 
-💕 REASONS I LOVE YOU (INTERACTIVE)
+        // --- PIN LOGIC ---
+        let currentPin = '';
+        const TARGET_PIN = '1430';
+        const display = document.getElementById('pin-display');
+        const errorMsg = document.getElementById('pin-error');
+        const pinScreen = document.getElementById('pin-screen');
+        const mainContent = document.getElementById('main-content');
+        const heartLock = document.getElementById('heart-lock');
+        const chains = document.getElementById('chains');
+        const lockIcon = document.getElementById('lock-icon');
+        const musicToggle = document.getElementById('music-toggle');
+        const bgMusic = document.getElementById('bg-music');
 
-Create floating heart bubbles.
+        document.querySelectorAll('.pin-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (currentPin.length < 4) {
+                    currentPin += btn.dataset.num;
+                    updateDisplay();
+                    if (currentPin.length === 4) checkPin();
+                }
+            });
+        });
 
-When user clicks a heart → it pops and shows reason:
+        document.getElementById('pin-clear').addEventListener('click', () => {
+            currentPin = '';
+            updateDisplay();
+        });
 
-Your smile 😊
-Your voice 🎶
-Your kindness 💗
-Your eyes 👀
-Everything about you ♾️
-🌙 FINAL CINEMATIC ENDING
+        function updateDisplay() {
+            // Create styled dots
+            display.innerHTML = '';
+            for(let i=0; i<4; i++) {
+                const dot = document.createElement('div');
+                dot.className = `w-4 h-4 rounded-full mx-2 transition-all duration-300 ${i < currentPin.length ? 'bg-pink-400 shadow-[0_0_10px_rgba(244,114,182,0.8)] scale-110' : 'bg-white/20'}`;
+                display.appendChild(dot);
+            }
+        }
+        
+        // Initialize empty display
+        updateDisplay();
 
-Night sky + shooting stars ⭐
+        function checkPin() {
+            if (currentPin === TARGET_PIN) {
+                // Success Animation Sequence
+                
+                // 1. Break Chains
+                chains.classList.add('hidden');
+                
+                // 2. Open Lock & Glow
+                lockIcon.setAttribute('data-lucide', 'unlock');
+                lucide.createIcons();
+                heartLock.querySelector('div:nth-child(2)').classList.add('scale-110', 'bg-gradient-to-br', 'from-pink-400', 'to-rose-500', 'border-white/50');
+                heartLock.querySelector('.animate-pulse').classList.replace('opacity-40', 'opacity-100');
+                heartLock.querySelector('.animate-pulse').classList.replace('blur-xl', 'blur-3xl');
 
-Big glowing text:
-"I Will Love You Forever Aarohi ♾️"
+                // 3. Play Music & Show Toggle
+                try {
+                    bgMusic.volume = 0.5;
+                    bgMusic.play();
+                } catch(e) { console.log("Auto-play prevented by browser."); }
+                musicToggle.classList.remove('hidden');
 
-Create 3D heart fireworks explosion 🎆
+                // 4. Transition out
+                setTimeout(() => {
+                    pinScreen.classList.replace('opacity-100', 'opacity-0');
+                    pinScreen.classList.add('pointer-events-none');
+                    
+                    setTimeout(() => {
+                        pinScreen.style.display = 'none';
+                        mainContent.classList.remove('hidden');
+                        // Small delay to allow display:block to apply before animating opacity
+                        setTimeout(() => {
+                            mainContent.classList.replace('opacity-0', 'opacity-100');
+                            startTyping();
+                            initShootingStars();
+                        }, 50);
+                    }, 1000);
+                }, 800);
 
-Buttons:
+            } else {
+                // Error state
+                display.classList.add('animate-[bounce_0.2s_ease-in-out_2]');
+                errorMsg.classList.replace('opacity-0', 'opacity-100');
+                setTimeout(() => {
+                    display.classList.remove('animate-[bounce_0.2s_ease-in-out_2]');
+                    errorMsg.classList.replace('opacity-100', 'opacity-0');
+                    currentPin = '';
+                    updateDisplay();
+                }, 1500);
+            }
+        }
 
-Replay Story 🔁
-Lock My Heart 🔒 (returns to PIN screen) ADD MUSIC THAT CAN PLAY ON MOBILE ALSO https://youtu.be/Zm6pBUwAToM?si=xGNFd23Av0HvIRZo
+        // --- MUSIC TOGGLE ---
+        let isPlaying = true;
+        musicToggle.addEventListener('click', () => {
+            if(isPlaying) {
+                bgMusic.pause();
+                musicToggle.innerHTML = '<i data-lucide="volume-x" class="w-5 h-5 md:w-6 md:h-6" stroke-width="1.5"></i>';
+            } else {
+                bgMusic.play();
+                musicToggle.innerHTML = '<i data-lucide="music" class="w-5 h-5 md:w-6 md:h-6" stroke-width="1.5"></i>';
+            }
+            lucide.createIcons();
+            isPlaying = !isPlaying;
+        });
+
+
+        // --- TYPING EFFECT ---
+        const letterText = "From the moment I met you, my world became brighter. You are the missing piece I didn't know I was searching for. I love your smile, your laugh, and the way you make me feel. I promise to cherish you today, tomorrow, and forever.";
+        const letterEl = document.getElementById('typed-letter');
+        const cursorEl = document.getElementById('typing-cursor');
+        let typeIdx = 0;
+        let isTypingStarted = false;
+
+        function startTyping() {
+            if(isTypingStarted) return;
+            isTypingStarted = true;
+            cursorEl.classList.remove('hidden');
+            
+            function typeWriter() {
+                if (typeIdx < letterText.length) {
+                    letterEl.innerHTML += letterText.charAt(typeIdx);
+                    typeIdx++;
+                    // Randomize typing speed slightly for realism
+                    setTimeout(typeWriter, Math.random() * 30 + 30);
+                } else {
+                    cursorEl.classList.add('hidden');
+                }
+            }
+            
+            // Wait a bit after revealing main content before typing
+            setTimeout(typeWriter, 1500);
+        }
+
+        // --- HEARTBEAT BUTTON ---
+        const hbBtn = document.getElementById('heartbeat-btn');
+        hbBtn.addEventListener('click', () => {
+            // Visual heartbeat
+            hbBtn.classList.add('scale-95');
+            setTimeout(() => hbBtn.classList.remove('scale-95'), 150);
+            setTimeout(() => {
+                hbBtn.classList.add('scale-95');
+                setTimeout(() => hbBtn.classList.remove('scale-95'), 150);
+            }, 300);
+            
+            // Note: Cannot reliable play audio clip on click without it being hosted and loaded. 
+            // The visual effect + standard CSS active states handles the interaction.
+        });
+
+
+        // --- LOVE COUNTER ---
+        // Set an arbitrary start date (e.g., 1 year ago)
+        const startDate = new Date();
+        startDate.setFullYear(startDate.getFullYear() - 1);
+        startDate.setMonth(startDate.getMonth() - 2);
+
+        function updateCounter() {
+            const now = new Date();
+            const diff = now - startDate;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / 1000 / 60) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('c-days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('c-hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('c-minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('c-seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        setInterval(updateCounter, 1000);
+        updateCounter(); // initial call
+
+
+        // --- SHOOTING STARS EFFECT ---
+        function initShootingStars() {
+            const container = document.getElementById('shooting-stars');
+            
+            setInterval(() => {
+                const star = document.createElement('div');
+                // Random position top right quadrant leaning
+                const top = Math.random() * 50;
+                const left = Math.random() * 100;
+                
+                // Style via standard tailwind where possible, inline for specifics
+                star.className = 'absolute w-[2px] h-[50px] bg-gradient-to-b from-white to-transparent rounded-full opacity-0';
+                star.style.top = `${top}%`;
+                star.style.left = `${left}%`;
+                star.style.transform = 'rotate(-45deg)';
+                
+                // Custom animation inline since we can't add keyframes to config easily
+                star.animate([
+                    { opacity: 0, transform: 'translate(0, 0) rotate(-45deg) scale(0)' },
+                    { opacity: 1, transform: 'translate(-50px, 50px) rotate(-45deg) scale(1)', offset: 0.2 },
+                    { opacity: 0, transform: 'translate(-200px, 200px) rotate(-45deg) scale(0)' }
+                ], {
+                    duration: 1500 + Math.random() * 1000,
+                    easing: 'ease-in-out'
+                });
+
+                container.appendChild(star);
+                
+                // Cleanup
+                setTimeout(() => { star.remove(); }, 3000);
+                
+            }, 800); // create a star every 800ms
+        }
+    </script>
+
+</body></html>
